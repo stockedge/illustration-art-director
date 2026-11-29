@@ -4,7 +4,7 @@ license: MIT
 description: >-
   Review and refine illustrations to reduce generic AI-looking visual artifacts (AI臭・AIっぽさ・生成AI特有の違和感) while preserving character identity, composition, storytelling, and artistic appeal. Use when a user provides an illustration or a generation prompt and asks for visual critique, less AI-looking artwork, coherent linework/lighting/anatomy, targeted image edits, or before/after evaluation. This is an art-direction workflow, NOT an AI-origin detector or provenance-removal tool.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   language: "ja"
 ---
 
@@ -15,6 +15,8 @@ metadata:
 画像の「AI臭」を主観的な悪口や万能な定型句として扱わず、**観察できる問題 → 修正仮説 → 局所編集 → 比較評価**に変換する。目的は作者の意図と表現力を高めること。AI生成か否かを判定したり、AI生成である事実を隠したりすることではない。
 
 **成功の定義**：元画像に対して、(a) 不自然な造形・描画の不整合が減る、(b) 主題・顔・衣装・ポーズ・物語性が維持される、(c) イラストとしての魅力が維持または向上する。単に地味にする、ノイズを加える、手を5本指に直すだけでは不十分。
+
+近年のモデルでは造形の破綻そのものは減っており、AI臭の主因は**均一性**——線幅・描画密度・構図・彩度・質感が画面全体で均一であること——に移っている。破綻の有無だけでなく、「部位によって仕上げの濃さが違うか」「何かが省略されているか」という均一性の軸でも観察する（詳細は `references/ai-look-catalog.md`）。
 
 ## いつ使うか
 
@@ -35,7 +37,7 @@ metadata:
 
 - `audit`：診断だけ。画像編集はしない。
 - `edit`：画像編集ツールが利用可能なら編集する。利用不可なら編集プロンプトと手順を返す。
-- `prompt`：生成用・編集用プロンプトを作る。元画像がない場合は具体的欠点を断定しない。
+- `prompt`：生成用・編集用プロンプトを作る。元画像がない場合は具体的欠点を断定しない。生成前のアートディレクション（媒体の指定、構図・パレットの数値制約、モデル・LoRA・生成設定の選択、精錬と後処理の計画）もこのモードの用途に含まれる。ステージ別の手順と設定値は `references/generation-playbook.md` を参照する。
 - `compare`：複数画像・Before/Afterを同条件で比較する。
 
 ### 1. 作品の意図を確定し、保存対象を列挙
@@ -51,6 +53,8 @@ metadata:
 3. **局所**：目・口・手指・髪束・衣服接合部・アクセサリ・背景の境界、文字。
 
 利用可能な画像表示ツールで、全体と重要な局所を実際に視認する。必要に応じて拡大し、画面の座標を勝手に推測しない。画素統計だけでAI起源や品質を判定しない。
+
+観察の照合先として `references/ai-look-catalog.md` を使う。5分類ごとに「観察可能な具体的特徴」が列挙されているので、どの分類の、どの特徴がこの画像で実際に見えるかを1つずつ確認し、見えない特徴を問題として挙げない。
 
 ### 3. 根拠のある問題リストを作る
 
